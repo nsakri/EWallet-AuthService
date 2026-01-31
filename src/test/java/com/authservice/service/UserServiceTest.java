@@ -1,7 +1,10 @@
 package com.authservice.service;
 
+
 import com.authservice.model.User;
 import com.authservice.repository.UserRepository;
+import com.authservice.service.UserService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;

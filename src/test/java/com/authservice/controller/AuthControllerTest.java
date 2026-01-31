@@ -1,5 +1,6 @@
 package com.authservice.controller;
 
+import com.authservice.controller.AuthController;
 import com.authservice.dto.AuthRequest;
 import com.authservice.model.User;
 import com.authservice.service.UserService;

@@ -22,20 +22,28 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody AuthRequest request) {
-        if (userService.getUserByUsername(request.getUsername()) != null) {
-            return ResponseEntity.badRequest().body("Username already exists");
-        }
-        userService.registerUser(request.getUsername(), request.getPassword());
-        return ResponseEntity.ok("User registered successfully");
+            try {
+                if (userService.getUserByUsername(request.getUsername()) != null) {
+                    return ResponseEntity.badRequest().body("Username already exists");
+                }
+                userService.registerUser(request.getUsername(), request.getPassword());
+                return ResponseEntity.ok("User registered successfully");
+            } catch (Exception e) {
+                return ResponseEntity.status(500).body("Registration failed: " + e.getMessage());
+            }
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
-        User user = userService.getUserByUsername(request.getUsername());
-        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            return ResponseEntity.status(401).body("Invalid credentials");
+        try {
+            User user = userService.getUserByUsername(request.getUsername());
+            if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+                return ResponseEntity.status(401).body("Invalid credentials");
+            }
+            String token = jwtUtil.generateToken(user.getUsername());
+            return ResponseEntity.ok(new AuthResponse(token));
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Login failed: " + e.getMessage());
         }
-        String token = jwtUtil.generateToken(user.getUsername());
-        return ResponseEntity.ok(new AuthResponse(token));
     }
 }
